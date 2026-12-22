@@ -162,6 +162,53 @@ th{font-family:Archivo;font-size:12.5px;text-transform:uppercase;letter-spacing:
 .chat-form input{flex:1}
 @media(max-width:520px){.chat-form{flex-direction:column}.chat-form .btn{width:100%}}
 
+/* simulador de emergência */
+.sim-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.95fr);gap:16px;align-items:start}
+@media(max-width:1080px){.sim-layout{grid-template-columns:1fr}}
+.sim-status{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sim-clock{font-family:Archivo;font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+.sim-clock small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.sim-actions{display:flex;flex-wrap:wrap;gap:9px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+@media(max-width:560px){.theme-grid{grid-template-columns:1fr}}
+.theme-btn{text-align:left;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px}
+.theme-btn strong{font-family:Archivo;display:block;font-size:14.5px}
+.theme-btn span{color:var(--muted);font-size:13px}
+.theme-btn.active{border-color:var(--red);background:#fee2e2;color:#7f1d1d}
+.theme-btn.active span{color:#991b1b}
+@media(prefers-color-scheme:dark){.theme-btn.active{background:#3b1220;color:#fecaca}.theme-btn.active span{color:#fca5a5}}
+.sim-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tool-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13.5px;min-height:40px}
+.tool-btn .sw{width:16px;height:16px;border-radius:5px;flex:0 0 16px;border:1px solid rgba(0,0,0,.18)}
+.tool-btn .code{font-family:Archivo;font-size:11px;color:#fff;border-radius:6px;padding:3px 6px;letter-spacing:.03em}
+.tool-btn.active{border-color:var(--navy);box-shadow:0 0 0 2px var(--amber) inset}
+.tool-btn .count{color:var(--muted);font-size:12px}
+.sim-map{position:relative;border:2px solid var(--navy);border-radius:14px;overflow:hidden;background:#e8edf4;aspect-ratio:16/10;touch-action:none;user-select:none;-webkit-user-select:none}
+.sim-map>svg{position:absolute;inset:0;width:100%;height:100%}
+.sim-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(10,1fr)}
+.sim-cell{min-height:0;padding:0;border:0;border-right:1px solid rgba(20,33,58,.13);border-bottom:1px solid rgba(20,33,58,.13);background:transparent;border-radius:0;cursor:crosshair}
+.sim-cell.z-quente{background:rgba(217,43,43,.52)}
+.sim-cell.z-morna{background:rgba(245,158,11,.5)}
+.sim-cell.z-fria{background:rgba(21,128,61,.42)}
+.sim-cell:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+.sim-markers{position:absolute;inset:0;pointer-events:none}
+.sim-marker{position:absolute;transform:translate(-50%,-50%);font-family:Archivo;font-weight:900;font-size:10.5px;letter-spacing:.02em;color:#fff;border:2px solid #fff;border-radius:8px;padding:3px 6px;box-shadow:0 3px 9px rgba(0,0,0,.35);white-space:nowrap;line-height:1.15}
+.sim-marker .arr{display:inline-block;font-size:13px}
+@media(max-width:560px){.sim-marker{font-size:8.5px;padding:2px 4px;border-width:1px}.sim-marker .arr{font-size:10px}}
+.sim-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.sim-legend i{width:14px;height:14px;border-radius:4px;display:inline-block;margin-right:6px;vertical-align:-2px}
+.inj-card{border:2px solid var(--orange)}
+.inj-time{display:inline-block;background:var(--navy);color:#fff;font-family:Archivo;font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:999px}
+.decision{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--surface2)}
+.decision .meta{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.check-btn{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;padding:9px 2px;min-height:44px;line-height:1.45;font-weight:600}
+.check-btn .box{flex:0 0 24px;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:#fff;margin-top:1px}
+.check-btn.done .box{background:var(--green);border-color:var(--green)}
+.check-btn.done{color:var(--muted)}
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}
+@media(max-width:640px){.score-grid{grid-template-columns:1fr}}
+.sim-report{white-space:pre-wrap;background:var(--surface2);border:1.5px dashed var(--line);border-radius:14px;padding:18px;font-size:14px;line-height:1.6;max-height:520px;overflow-y:auto;margin-top:14px}
+
 /* book / templates */
 details.chapter{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:12px;overflow:hidden}
 details.chapter summary{cursor:pointer;padding:17px 20px;font-family:Archivo;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px}
@@ -262,10 +309,17 @@ details.chapter .body strong{color:var(--ink)}
 /* ================= ESTADO ================= */
 var PASS_HASH="1f061cd1678b6d98a5e1721e10a3c14b3fd3b896cec94d54ff0d37b388ca98ef";
 var LS_KEY="gestorpro_v1", LS_AUTH="gestorpro_auth";
+function simDefault(){
+  return {themeId:"incendio-industrial",customThemes:[],facilitador:"",participantes:"",local:"",
+          zones:{},markers:[],etapa:0,decisions:[],checklist:{},scores:{},
+          fortes:"",melhorias:"",acoes:"",elapsed:0,status:"pronto"};
+}
 function loadState(){
   try{var s=JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){s={};}
+  var sim=Object.assign(simDefault(),s.sim||{});
+  if(sim.status==="andamento")sim.status="pausado";
   return {profile:s.profile||{nome:"",cargo:"Bombeiro Civil",empresa:"",cidade:""},
-          docs:s.docs||[],kpis:s.kpis||[],quizBest:s.quizBest||null,quizDone:s.quizDone||0};
+          docs:s.docs||[],kpis:s.kpis||[],quizBest:s.quizBest||null,quizDone:s.quizDone||0,sim:sim};
 }
 var state=loadState();
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
@@ -342,9 +396,6 @@ $("logoutBtn").addEventListener("click",function(){
   $("app").classList.add("hidden");$("login").classList.remove("hidden");
   $("pass").value="";window.scrollTo(0,0);toast("Você saiu do sistema.");
 });
-try{if(localStorage.getItem(LS_AUTH)===PASS_HASH){entrar();}}catch(e){}
-
-
 /* ================= GERADORES ================= */
 /* campo: [chave, rótulo, tipo, placeholder/opções] */
 var F={
@@ -587,6 +638,7 @@ var BOOK=[
 var ICONS={
  painel:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>',
  geradores:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+ simulador:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
  kpis:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
  estudos:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
  comunicacao:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></svg>',
@@ -595,7 +647,7 @@ var ICONS={
  perfil:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z"/></svg>'
 };
 var VIEWS=[
- ["painel","Painel"],["geradores","Geradores"],["kpis","KPIs e Indicadores"],["estudos","Estudos e Quiz"],
+ ["painel","Painel"],["geradores","Geradores"],["simulador","Simulador de Emergência"],["kpis","KPIs e Indicadores"],["estudos","Estudos e Quiz"],
  ["comunicacao","Comunicação"],["assistente","Assistente Guiado"],["livro","Livro Complementar"],["perfil","Meu Perfil e Exportar"]
 ];
 var currentView="painel";
@@ -609,10 +661,12 @@ function renderNav(){
   $("sideUser").textContent=state.profile.nome?state.profile.nome+" · "+(state.profile.cargo||""):"Sistema do aluno";
 }
 function showView(name){
+  if(typeof simStopTimer==="function")simStopTimer();
   currentView=name;renderNav();
   var main=$("main");
   if(name==="painel")main.innerHTML=viewPainel(),bindPainel();
   else if(name==="geradores")main.innerHTML=viewGeradores(),bindGeradores();
+  else if(name==="simulador")main.innerHTML=viewSimulador(),bindSimulador();
   else if(name==="kpis")main.innerHTML=viewKpis(),bindKpis();
   else if(name==="estudos")main.innerHTML=viewEstudos(),bindEstudos();
   else if(name==="comunicacao")main.innerHTML=viewComunicacao(),bindComunicacao();
@@ -649,8 +703,9 @@ function viewPainel(){
    stat(state.docs.length,"Documentos gerados neste aparelho",Math.min(100,state.docs.length*10))+
    "</div>"+
    (r?"":'<div class="card" style="margin-bottom:16px"><strong>Comece registrando seus indicadores.</strong><p class="hint" style="margin:6px 0 12px">Sem número, não há gestão: cadastre o primeiro mês em KPIs e este painel passa a mostrar sua evolução.</p><button class="btn btn-red btn-sm" data-go="kpis">Registrar KPIs</button></div>')+
-   '<div class="grid g3" style="margin-bottom:16px">'+
+   '<div class="grid g4" style="margin-bottom:16px">'+
    quick("geradores","#d92b2b","Gerar documento","Relatório, 5W2H, simulado, ata, e-mail e mais — preenchendo campos.")+
+   quick("simulador","#e85d04","Simulador de emergência","Simulado de mesa com a equipe: mapa, zonas, recursos e injeções.")+
    quick("estudos","#2563eb","Estudar e testar","Quiz de gestão, NRs, ICS/FEMA e liderança com gabarito comentado.")+
    quick("assistente","#15803d","Assistente guiado","Não sabe por onde começar? Pergunte e receba o passo a passo.")+
    "</div>"+
@@ -934,7 +989,8 @@ function viewEstudos(){
     "Contínuo — Um estudo de caso por mês e um simulado de mesa a cada 60 dias."]
     .map(function(i){return '<li><span class="tick">✓</span><span>'+esc(i)+"</span></li>";}).join("")+"</ul></div>"+
    '<div class="card"><h3 style="font-size:19px">Simulados de mesa para treinar a equipe</h3>'+
-   '<p class="hint">Cenários de decisão em etapas, com perguntas e pontos de cobrança para o facilitador. Gere o roteiro completo nos Geradores.</p>'+
+   '<p class="hint">Cenários de decisão em etapas, com perguntas e pontos de cobrança para o facilitador. Conduza ao vivo no Simulador de Emergência, com mapa de zonas e cronômetro — ou gere o roteiro em texto nos Geradores.</p>'+
+   '<div class="doc-actions" style="margin:0 0 8px"><button class="btn btn-red btn-sm" data-go-sim type="button">Abrir o Simulador de Emergência</button></div>'+
    Object.keys(MESA_CENARIOS).map(function(c){
      return '<div class="doc-item"><div><strong>'+esc(c)+'</strong><span>'+MESA_CENARIOS[c].etapas.length+' etapas de decisão</span></div><button class="btn btn-ghost btn-sm" data-mesa="'+esc(c)+'">Gerar roteiro</button></div>';
    }).join("")+"</div></div></div>";
@@ -992,6 +1048,9 @@ function quizRender(){
 }
 function bindEstudos(){
   quizStart();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go-sim]"),function(b){
+    b.addEventListener("click",function(){showView("simulador");});
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-mesa]"),function(b){
     b.addEventListener("click",function(){
       genAtual="mesa";showView("geradores");
@@ -1083,7 +1142,7 @@ function assistenteResponde(pergunta){
     return "Gestão aprova com três elementos: FATO com número, IMPACTO de não agir e PEDIDO objetivo com custo e prazo.\n\nExemplo: '14 extintores vencidos (fato). Em um princípio de incêndio, o primeiro combate pode falhar e a empresa pode ser autuada (impacto). Solicito aprovação de R$ 1.890 até sexta (pedido).'"+extra+"\n\nUse Geradores → E-mail para a Gestão: ele monta essa estrutura para você.";
   }
   if(tem("simulado","treinamento pratico","evacuacao","evacuação")){
-    return "Simulado que ensina tem 5 ingredientes: objetivo declarado (o que será testado), cronograma minuto a minuto, observadores com cronômetro, segurança do exercício (palavra de parada real) e debriefing no mesmo dia.\n\nComece pelo simulado de mesa com a liderança (60 min, sem parar a operação) e depois o prático com evacuação.\n\nEm Geradores você tem os dois roteiros: Plano de Simulado Prático e Simulado de Mesa com cenários completos.";
+    return "Simulado que ensina tem 5 ingredientes: objetivo declarado (o que será testado), cronograma minuto a minuto, observadores com cronômetro, segurança do exercício (palavra de parada real) e debriefing no mesmo dia.\n\nComece pelo simulado de mesa com a liderança (60 min, sem parar a operação) e depois o prático com evacuação.\n\nUse o módulo Simulador de Emergência para conduzir ao vivo com a equipe: 7 temas prontos (incêndio industrial, vazamento químico, espaço confinado, altura, cozinha/GLP, múltiplas vítimas e combustível), tema próprio, mapa com zonas quente/morna/fria, recursos, cronômetro, injeções e relatório final. Nos Geradores ficam os roteiros em texto do simulado prático e de mesa.";
   }
   if(tem("indicador","kpi","numero","número","meta")){
     if(!r)return "Você ainda não lançou KPIs — sem número, não há como saber se está bom. Vá em KPIs e Indicadores e lance o mês atual: tempo de resposta, inspeções, treinamentos e não conformidades. Se não tiver os dados exatos, comece com a melhor estimativa e refine no mês seguinte.";
@@ -1133,6 +1192,664 @@ function bindAssistente(){
   });
 }
 
+/* ================= SIMULADOR DE EMERGÊNCIA ================= */
+var SIM_COLS=16,SIM_ROWS=10;
+var SIM_ZONES={
+ quente:{nome:"Zona quente",cor:"#d92b2b",desc:"Risco direto — só equipe equipada e autorizada"},
+ morna:{nome:"Zona morna",cor:"#f59e0b",desc:"Transição, descontaminação e apoio próximo"},
+ fria:{nome:"Zona fria",cor:"#15803d",desc:"Comando, triagem, ponto de encontro e logística"}
+};
+var SIM_RES={
+ equipe:{nome:"Equipe / brigada",code:"EQ",cor:"#12294f"},
+ vitima:{nome:"Vítima",code:"VÍT",cor:"#7c3aed"},
+ extintor:{nome:"Extintor",code:"EXT",cor:"#d92b2b"},
+ hidrante:{nome:"Hidrante",code:"HID",cor:"#2563eb"},
+ ambulancia:{nome:"Ambulância",code:"+ AMB",cor:"#b91c1c"},
+ viatura:{nome:"Viatura bombeiros",code:"VTR",cor:"#e85d04"},
+ comando:{nome:"Posto de comando",code:"CMD",cor:"#92400e"},
+ encontro:{nome:"Ponto de encontro",code:"PE",cor:"#15803d"},
+ rota:{nome:"Rota de fuga",code:"ROTA",cor:"#0f766e"}
+};
+var SIM_CHECK=[
+ ["antes1","Antes: objetivo e regras combinados (é exercício; palavra de parada real definida)"],
+ ["antes2","Antes: funções distribuídas — comando, operações, comunicação, segurança e observador"],
+ ["antes3","Antes: mapa/planta da área aberto e zonas iniciais discutidas"],
+ ["durante1","Durante: comando único identificado e posto de comando na zona fria"],
+ ["durante2","Durante: zonas quente, morna e fria delimitadas e respeitadas"],
+ ["durante3","Durante: comunicação clara, com confirmação de entendimento"],
+ ["durante4","Durante: recursos posicionados sem bloquear rotas de fuga nem acesso de viaturas"],
+ ["durante5","Durante: vítimas localizadas, triadas e encaminhadas (simulado)"],
+ ["depois1","Depois: contagem de pessoas conferida no ponto de encontro"],
+ ["depois2","Depois: debriefing feito, decisões registradas e ações com dono e prazo"]
+];
+var SIM_SCORES=[
+ ["comando","Comando e organização"],["comunicacao","Comunicação"],["zonas","Zonas e isolamento"],
+ ["recursos","Uso de recursos"],["seguranca","Segurança da equipe"],["tempo","Tempo de resposta"],
+ ["registro","Registro das decisões"]
+];
+function inj(tempo,titulo,texto,perguntas,cobrar){return {tempo:tempo,titulo:titulo,texto:texto,perguntas:perguntas,cobrar:cobrar};}
+var SIM_THEMES=[
+{id:"incendio-industrial",titulo:"Incêndio industrial",duracao:"45–60 min",nivel:"Avançado",
+ objetivo:"Testar comando, delimitação de zonas, evacuação, contagem e interface com o Corpo de Bombeiros.",
+ situacao:"14h10, turno cheio. O alarme dispara e um operador relata chamas e fumaça densa saindo do galpão de produção, próximo ao estoque de embalagens. Há cerca de 90 pessoas na planta e o vento sopra em direção ao prédio administrativo.",
+ recursos:"Brigada completa, hidrantes, extintores, rádios, lista de presença, megafone.",
+ injecoes:[
+  inj("T+05 min","Contagem divergente","A evacuação termina, mas faltam 3 pessoas na contagem do ponto de encontro: dois operadores e um prestador de serviço sem crachá de visitante.",
+   ["Quem entra para buscar, com qual EPI e em dupla?","Como confirmar se o prestador já saiu da planta?","O que muda na zona quente com fumaça densa?"],
+   "Ninguém entra sem proteção respiratória e dupla; conferência cruzada com portaria e líderes; zona quente ampliada a favor do vento."),
+  inj("T+12 min","Propagação e utilidades","O fogo atinge paletes e se aproxima de um tanque de óleo. A manutenção pergunta se desliga a energia de toda a planta — isso para também a bomba de incêndio, que é elétrica.",
+   ["Desligar ou não? Quem decide e com base em quê?","Onde posicionar as linhas de hidrante sem expor a equipe?","Qual o plano B de água se a bomba parar?"],
+   "Decisão técnica registrada; bomba de incêndio é recurso crítico; resfriamento do tanque a distância segura; reservatório e viatura como apoio."),
+  inj("T+20 min","Chegada dos bombeiros e imprensa","O Corpo de Bombeiros chega e pede um resumo em 1 minuto. Ao mesmo tempo, funcionários filmam e um repórter aparece na portaria.",
+   ["Quem passa o briefing ao comandante dos bombeiros e o que entra nele?","Quem fala com a imprensa — e o que nunca se especula?","Onde ficam viaturas sem bloquear a rota de fuga?"],
+   "Briefing: local, material, vítimas/desaparecidos, zonas, recursos já empregados. Porta-voz único; causa não se especula."),
+  inj("T+35 min","Controle e rescaldo","Incêndio controlado. Restam focos em material empilhado, muita água no piso e a produção pressiona para retomar o turno.",
+   ["Quem libera a reentrada e com quais verificações?","Como registrar tempos, danos e decisões?","Que ações entram no plano 5W2H?"],
+   "Reentrada só após varredura e liberação formal; relatório cronológico; cada falha vira ação com dono e prazo.")]},
+{id:"vazamento-quimico",titulo:"Vazamento químico",duracao:"40–50 min",nivel:"Avançado",
+ objetivo:"Testar identificação do produto (FISPQ), contenção, zonas, descontaminação e comunicação externa.",
+ situacao:"Durante a descarga na doca, um tambor de 200 L cai e rompe. O líquido escorre em direção à canaleta de águas pluviais. O motorista afirma que é 'só detergente industrial', mas ninguém conferiu a FISPQ nem o rótulo.",
+ recursos:"Kit de contenção (areia, barreiras, mantas), FISPQ, EPIs químicos, lava-olhos, rádios.",
+ injecoes:[
+  inj("T+03 min","Conter antes de limpar","Um funcionário se aproxima com mangueira para 'lavar' o produto para a canaleta. O líquido já percorreu metade do caminho.",
+   ["Quem impede a lavagem e como explica o motivo?","Onde montar a contenção com os recursos da planta?","Quem busca a FISPQ e onde ela deveria estar?"],
+   "Nunca diluir produto desconhecido; contenção física primeiro; FISPQ acessível em segundos, junto ao ponto de uso."),
+  inj("T+10 min","Expostos e decisão de parar","Dois funcionários relatam ardência nos olhos e na garganta. A gerência pergunta se é preciso parar a operação inteira.",
+   ["Qual o atendimento imediato e o que acompanha o exposto ao hospital?","Que critério técnico decide parar ou não a operação?","Como redesenhar as zonas com o vento a favor do refeitório?"],
+   "Lava-olhos, retirada da área e FISPQ com o paciente; decisão por risco, não por pressão; zona quente a sotavento."),
+  inj("T+18 min","Produto identificado","A FISPQ revela produto corrosivo e tóxico para o meio ambiente. Parte alcançou a canaleta antes da contenção.",
+   ["Quem comunica órgãos ambientais e o que é informado?","Como isolar a canaleta e conter o que já escoou?","Quem pode entrar na zona quente e com qual EPI?"],
+   "Comunicação externa com responsável nomeado; contenção também no ponto de saída; EPI conforme FISPQ, com descontaminação na zona morna."),
+  inj("T+30 min","Resíduo e retomada","Empresa especializada recolhe o produto. Restam areia e mantas contaminadas e a doca precisa voltar a operar.",
+   ["Como descartar o resíduo contaminado?","O que muda no procedimento de descarga com transportadoras?","Como apresentar custo e lições à gestão?"],
+   "Resíduo perigoso não vai ao lixo comum; revisão do procedimento e da conferência de rótulo/FISPQ na portaria.")]},
+{id:"espaco-confinado",titulo:"Espaço confinado",duracao:"40–50 min",nivel:"Avançado",
+ objetivo:"Testar permissão de entrada, vigia, monitoramento atmosférico e resgate sem criar novas vítimas.",
+ situacao:"Manutenção programada em um tanque/reservatório. Um trabalhador entrou com permissão assinada e o vigia está na boca de visita. Após 10 minutos, o trabalhador para de responder ao rádio.",
+ recursos:"Detector de gases, tripé e guincho de resgate, ventilação forçada, rádios, EPI e cinto com linha de vida.",
+ injecoes:[
+  inj("T+02 min","Silêncio no rádio","O vigia chama três vezes, sem resposta. Um colega quer entrar imediatamente para 'puxar' o trabalhador.",
+   ["Quem impede a entrada impulsiva e por quê?","O que o vigia faz nos primeiros 60 segundos?","O resgate é por retirada externa ou entrada de equipe?"],
+   "A maioria das mortes em espaço confinado é de resgatadores improvisados. Vigia não abandona o posto; aciona resgate e tenta retirada sem entrada."),
+  inj("T+08 min","Atmosfera desconhecida","O detector, que estava desligado, agora apita na boca de visita indicando oxigênio baixo. A ventilação estava desligada 'para não fazer barulho'.",
+   ["Como ventilar e monitorar antes de qualquer entrada?","Quais gases monitorar e em que ordem?","Quem autoriza a entrada da equipe de resgate?"],
+   "Oxigênio, inflamáveis e tóxicos (H2S/CO); ventilação contínua; entrada só com equipe treinada, EPI respiratório e plano de resgate."),
+  inj("T+15 min","Retirada da vítima","A vítima é retirada inconsciente, mas respirando. A ambulância levará 12 minutos.",
+   ["Qual o atendimento imediato fora do espaço?","Onde posicionar ambulância, comando e curiosos?","O que preservar para a investigação?"],
+   "Ar fresco, vias aéreas, oxigênio se disponível, DEA próximo; cena preservada: permissão, detector e registros."),
+  inj("T+25 min","Pressão para retomar","A produção quer concluir a manutenção ainda hoje, com outra equipe.",
+   ["Em que condições o trabalho pode (ou não) recomeçar?","Quais falhas de processo o caso revelou?","Que ações entram no 5W2H?"],
+   "Sem causa esclarecida e medidas corrigidas, não retoma. Falhas: detector desligado, ventilação desligada, supervisão.")]},
+{id:"resgate-altura",titulo:"Resgate em altura",duracao:"35–45 min",nivel:"Intermediário",
+ objetivo:"Testar plano de resgate da NR-35, ancoragens, comunicação e tempo de suspensão da vítima.",
+ situacao:"Trabalhador em manutenção no telhado/estrutura a 12 m escorrega e fica suspenso pelo talabarte, consciente, a 3 m da borda. Ele reclama de dor na perna e começa a ficar pálido.",
+ recursos:"Kit de resgate em altura, cordas, polias, ancoragens, rádios, maca, ambulância.",
+ injecoes:[
+  inj("T+03 min","Suspensão é urgência","A vítima está suspensa e imóvel. Um colega propõe 'esperar os bombeiros, que têm escada'.",
+   ["Por que a suspensão prolongada é perigosa?","O que a vítima pode fazer para se ajudar (apoio nos pés, movimentar pernas)?","Quem comanda o resgate e quem chama apoio externo?"],
+   "Trauma de suspensão pode ser fatal em minutos; resgate próprio treinado é o plano A, bombeiros são apoio — não o plano."),
+  inj("T+10 min","Ancoragem e sistema","A ancoragem mais próxima é uma tubulação de processo. O kit de resgate está guardado no almoxarifado, a 200 m.",
+   ["Onde ancorar com segurança e como avaliar o ponto?","Quem busca o kit e quem fica comunicando com a vítima?","Como delimitar a zona quente abaixo da vítima?"],
+   "Ancoragem em estrutura avaliada, nunca em tubulação sem verificação; isolamento da área de queda de objetos; kit longe do local é falha de planejamento."),
+  inj("T+18 min","Descida da vítima","Sistema montado. A vítima está sonolenta e a descida passará perto de uma rede elétrica energizada.",
+   ["Descer ou içar para a estrutura? Que critério decide?","Como afastar o risco elétrico (distância, desligamento)?","Quem recebe a vítima no solo e com o quê?"],
+   "Rota mais rápida e segura; NR-10: distância de segurança e desenergização se necessário; equipe de solo com maca e primeiros socorros."),
+  inj("T+28 min","Pós-resgate","Vítima no solo, consciente, levada ao hospital. O trabalho em altura estava com análise de risco genérica, sem plano de resgate específico.",
+   ["O que registrar e preservar?","Que mudanças o plano de trabalho em altura precisa?","Como treinar a equipe sem expor ninguém?"],
+   "Plano de resgate específico por atividade, kit junto ao local e simulado periódico em estrutura controlada.")]},
+{id:"cozinha-glp",titulo:"Princípio de incêndio em cozinha / GLP",duracao:"25–35 min",nivel:"Iniciante",
+ objetivo:"Testar primeira resposta, corte de GLP/energia, agente extintor correto e evacuação de área de refeições.",
+ situacao:"Horário de almoço, refeitório cheio. Na cozinha, uma panela com óleo superaquece e pega fogo. A chama alcança a coifa e há botijões/central de GLP na área externa, a poucos metros da porta da cozinha.",
+ recursos:"Extintores (CO2, pó, classe K se houver), manta corta-fogo, registro de GLP, quadro elétrico, rádios.",
+ injecoes:[
+  inj("T+01 min","Primeiros segundos","Um funcionário pega um balde de água para jogar na panela com óleo em chamas. Outro corre para o extintor de água pressurizada do corredor.",
+   ["Quem impede a água no óleo e o que acontece se jogarem?","Qual o agente correto e a técnica (tampa, manta, extintor)?","Quem desliga fogão, GLP e energia — e em que ordem?"],
+   "Água em óleo em chamas projeta fogo e queima quem está perto. Abafar, desligar a fonte de calor e usar agente adequado; evacuar se não controlar em segundos."),
+  inj("T+04 min","Fumaça no refeitório","A fumaça invade o refeitório com 120 pessoas. Parte tenta sair pela cozinha, caminho mais curto conhecido.",
+   ["Como redirecionar o fluxo para as saídas seguras?","Quem confere banheiros e áreas fechadas?","Onde fica o ponto de encontro longe do GLP?"],
+   "Líderes de evacuação posicionados; nunca evacuar através da área do fogo; contagem no ponto de encontro."),
+  inj("T+08 min","GLP aquecido","O fogo da coifa diminui, mas a parede externa aquece próximo à central de GLP. Ouve-se um chiado vindo da área dos botijões.",
+   ["Fechar o registro ou afastar todos? Que sinais mandam recuar?","Qual o tamanho da zona quente ao redor do GLP?","O que informar ao 193?"],
+   "Chiado, chama no botijão ou aquecimento intenso = recuar e isolar ampla área; resfriamento só a distância e com proteção; nunca movimentar botijão em chamas."),
+  inj("T+15 min","Controle e liberação","Fogo extinto, sem vítimas, cozinha com fuligem e óleo espalhado. A empresa terceirizada quer retomar o almoço em 30 minutos.",
+   ["Quem libera a cozinha e o que verificar (coifa, GLP, elétrico, alimentos)?","O que registrar no relatório?","Que prevenção entra no 5W2H?"],
+   "Liberação técnica, não por pressão do horário; limpeza da coifa, termostato e treinamento da equipe da cozinha.")]},
+{id:"multiplas-vitimas",titulo:"Acidente com múltiplas vítimas",duracao:"45–60 min",nivel:"Avançado",
+ objetivo:"Testar triagem, comando, área de tratamento, transporte e comunicação com hospitais e familiares.",
+ situacao:"Colisão envolvendo um ônibus fretado e um caminhão na via de acesso à planta, no horário de troca de turno. Estimativa inicial: 18 vítimas, algumas presas às ferragens, combustível vazando na pista.",
+ recursos:"Brigada, kits de primeiros socorros, macas, DEA, rádios, cones, ambulâncias (acionamento externo).",
+ injecoes:[
+  inj("T+05 min","Chegada e dimensionamento","Sua equipe é a primeira no local. Há gritos, pessoas andando desorientadas e cheiro forte de combustível.",
+   ["Quais os primeiros 3 comandos do líder?","Como dimensionar e informar o 193/192 (número e gravidade)?","Onde montar comando, triagem e zona quente?"],
+   "Segurança da cena primeiro (combustível, tráfego); comando único; informação estruturada para despachar recursos certos."),
+  inj("T+12 min","Triagem sob pressão","São 18 vítimas: 3 graves, 6 moderadas, 9 leves andando. Um familiar de uma vítima leve exige ambulância imediata para ela.",
+   ["Qual método de triagem usar e quem tria?","Como lidar com a pressão sem quebrar a prioridade clínica?","Onde ficam as áreas vermelha, amarela e verde?"],
+   "Triagem por gravidade, não por ordem de chegada ou pressão; áreas de tratamento na zona fria, com responsável por cor."),
+  inj("T+22 min","Recursos insuficientes","Chegaram 2 ambulâncias; as próximas levam 25 minutos. Uma vítima grave piora na área vermelha.",
+   ["Quem decide a ordem de transporte e para quais hospitais?","O que a equipe da planta pode fazer enquanto espera?","Como registrar quem foi para onde?"],
+   "Regulação médica decide destino; registro de transporte evita 'vítima perdida'; suporte básico contínuo na área vermelha."),
+  inj("T+40 min","Familiares, imprensa e equipe","Familiares chegam à portaria, a imprensa filma da via e sua equipe está exausta e abalada.",
+   ["Quem acolhe familiares e com quais informações?","Como revezar e cuidar da própria equipe?","Como será o debriefing e o registro final?"],
+   "Acolhimento com informação confirmada; revezamento e apoio psicológico; debriefing sem culpa e relatório completo.")]},
+{id:"vazamento-combustivel",titulo:"Vazamento de combustível",duracao:"35–45 min",nivel:"Intermediário",
+ objetivo:"Testar eliminação de fontes de ignição, contenção, zonas e prevenção de incêndio/explosão.",
+ situacao:"Durante o abastecimento da frota, uma mangueira rompe e derrama cerca de 300 L de diesel/gasolina na pista do posto interno. O combustível escorre em direção a uma boca de lobo e há veículos com motor ligado na fila.",
+ recursos:"Areia e barreiras de contenção, extintores de pó/CO2, cones, rádios, kit ambiental.",
+ injecoes:[
+  inj("T+02 min","Fontes de ignição","Motoristas tentam sair com os veículos atravessando a poça. Um funcionário acende um cigarro a 15 m, 'longe o suficiente'.",
+   ["Quem para os motores e como evacuar sem gerar faísca?","Qual o raio inicial de isolamento?","Quem corta a bomba e a energia do posto?"],
+   "Nada de partida, cigarro ou equipamento elétrico na área de vapor; isolamento amplo e a favor do vento; corte de energia em ponto seguro."),
+  inj("T+08 min","Contenção","O combustível está a 2 m da boca de lobo. A areia disponível cobre só parte da poça.",
+   ["Onde conter primeiro: fonte, caminho ou boca de lobo?","Como proteger a drenagem e o solo?","Onde posicionar extintores e equipe de prontidão?"],
+   "Proteger o dreno é prioridade ambiental; dique de areia no caminho do escoamento; equipe com extintor a sotavento, fora da poça."),
+  inj("T+15 min","Vapor e risco de ignição","O cheiro é forte e o vento empurra o vapor para a oficina, onde há solda programada para daqui a 20 minutos.",
+   ["Como suspender trabalhos a quente na área afetada?","Como monitorar/decidir o tamanho das zonas?","Quem avisa a vizinhança e órgãos, se necessário?"],
+   "Permissão de trabalho a quente suspensa em raio seguro; zonas baseadas em vapor e vento, não só na poça visível."),
+  inj("T+25 min","Limpeza e retomada","Produto contido e recolhido. Restam areia contaminada e a pista escorregadia. A frota pressiona para abastecer.",
+   ["Como descartar areia e resíduo?","Que inspeção libera o posto?","Que manutenção preventiva o caso exige?"],
+   "Resíduo contaminado com destinação correta; mangueiras e conexões em plano de inspeção com prazo; liberação registrada.")]}
+];
+var simTool="quente",simPainting=false,simHistory=[],simTimer=null,simArm={};
+function simTheme(){
+  var t=state.sim.customThemes.filter(function(x){return x.id===state.sim.themeId;})[0];
+  if(t)return t;
+  return SIM_THEMES.filter(function(x){return x.id===state.sim.themeId;})[0]||SIM_THEMES[0];
+}
+function simEtapas(){
+  var t=simTheme();
+  return [{tempo:"Início",titulo:"Situação inicial",texto:t.situacao,
+    perguntas:["Quem assume o comando e onde fica o posto de comando?","Como ficam as zonas quente, morna e fria no mapa?","Quais recursos são acionados nos primeiros minutos?"],
+    cobrar:"Comando único, zonas desenhadas no mapa antes de avançar e acionamentos externos sem demora."}]
+    .concat(t.injecoes||[]);
+}
+function fmtClock(s){
+  s=Math.max(0,Math.floor(s));
+  var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+  function p(n){return String(n).padStart(2,"0");}
+  return (h?p(h)+":":"")+p(m)+":"+p(ss);
+}
+function simScoreAvg(){
+  var vals=SIM_SCORES.map(function(c){return +state.sim.scores[c[0]]||0;}).filter(function(v){return v>0;});
+  if(!vals.length)return null;
+  return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length*10)/10;
+}
+function simCoord(x,y){return String.fromCharCode(65+x)+(y+1);}
+function simMapSvg(){
+  function bloco(x,y,w,h,rotulo,cor){
+    return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="'+cor+'" stroke="rgba(20,33,58,.35)" stroke-width="3"/>'+
+     '<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" text-anchor="middle" dominant-baseline="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="30" fill="rgba(20,33,58,.62)">'+rotulo+"</text>";
+  }
+  var cols="",rows="",i;
+  for(i=0;i<SIM_COLS;i++)cols+='<text x="'+(i*100+50)+'" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="rgba(20,33,58,.45)">'+String.fromCharCode(65+i)+"</text>";
+  for(i=0;i<SIM_ROWS;i++)rows+='<text x="22" y="'+(i*100+58)+'" font-size="22" font-weight="700" fill="rgba(20,33,58,.45)">'+(i+1)+"</text>";
+  return '<svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">'+
+   '<rect width="1600" height="1000" fill="#e8edf4"/>'+
+   '<rect x="0" y="430" width="1600" height="110" fill="#cbd5e1"/>'+
+   '<rect x="730" y="0" width="110" height="1000" fill="#cbd5e1"/>'+
+   bloco(60,60,560,320,"GALPÃO / PRODUÇÃO","#dbe4f0")+
+   bloco(900,60,300,320,"DEPÓSITO","#fde8d7")+
+   bloco(1260,60,280,320,"ADMINISTRATIVO","#e2e8f0")+
+   bloco(60,600,420,330,"DOCA / EXPEDIÇÃO","#fef3c7")+
+   bloco(900,600,300,330,"OFICINA / UTILIDADES","#e0e7ff")+
+   bloco(1260,600,280,180,"PORTARIA","#dcfce7")+
+   bloco(1260,820,280,110,"ESTACIONAMENTO","#e2e8f0")+
+   '<circle cx="600" cy="740" r="95" fill="#fee2e2" stroke="rgba(20,33,58,.35)" stroke-width="3"/>'+
+   '<text x="600" y="740" text-anchor="middle" dominant-baseline="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="27" fill="rgba(20,33,58,.62)">TANQUE</text>'+
+   cols+rows+"</svg>";
+}
+function simCellsHtml(){
+  var h="";
+  for(var y=0;y<SIM_ROWS;y++)for(var x=0;x<SIM_COLS;x++){
+    var z=state.sim.zones[x+","+y];
+    h+='<button type="button" class="sim-cell'+(z?" z-"+z:"")+'" data-x="'+x+'" data-y="'+y+'" aria-label="Célula '+simCoord(x,y)+(z?", "+SIM_ZONES[z].nome:"")+'"></button>';
+  }
+  return h;
+}
+function simMarkersHtml(){
+  var porCelula={};
+  return state.sim.markers.map(function(m){
+    var k=m.x+","+m.y;porCelula[k]=(porCelula[k]||0)+1;
+    var off=(porCelula[k]-1)*14-7;
+    var r=SIM_RES[m.type]||SIM_RES.equipe;
+    var rotulo=m.type==="rota"?'<span class="arr" style="transform:rotate('+(m.dir||0)+'deg)">➔</span> ROTA':esc(r.code);
+    return '<span class="sim-marker" title="'+esc(r.nome)+" — "+simCoord(m.x,m.y)+'" style="left:calc('+((m.x+.5)/SIM_COLS*100)+"% + "+off+'px);top:calc('+((m.y+.5)/SIM_ROWS*100)+"% + "+off+'px);background:'+r.cor+'">'+rotulo+"</span>";
+  }).join("");
+}
+function simToolBtns(){
+  var h=Object.keys(SIM_ZONES).map(function(k){
+    return '<button type="button" class="tool-btn'+(simTool===k?" active":"")+'" data-tool="'+k+'" aria-pressed="'+(simTool===k)+'">'+
+     '<span class="sw" style="background:'+SIM_ZONES[k].cor+'"></span>'+SIM_ZONES[k].nome+
+     ' <span class="count" data-zcount="'+k+'"></span></button>';
+  }).join("");
+  h+='<button type="button" class="tool-btn'+(simTool==="borracha"?" active":"")+'" data-tool="borracha" aria-pressed="'+(simTool==="borracha")+'">Borracha</button>';
+  return h;
+}
+function simResBtns(){
+  return Object.keys(SIM_RES).map(function(k){
+    var r=SIM_RES[k];
+    return '<button type="button" class="tool-btn'+(simTool===k?" active":"")+'" data-tool="'+k+'" aria-pressed="'+(simTool===k)+'">'+
+     '<span class="code" style="background:'+r.cor+'">'+esc(r.code)+"</span>"+esc(r.nome)+
+     ' <span class="count" data-rcount="'+k+'"></span></button>';
+  }).join("");
+}
+function simEtapaHtml(){
+  var etapas=simEtapas(),idx=Math.min(state.sim.etapa,etapas.length-1),e=etapas[idx];
+  return '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">'+
+   '<span class="inj-time">'+esc(e.tempo)+'</span><span class="hint">Etapa '+(idx+1)+" de "+etapas.length+"</span></div>"+
+   '<div class="progress" style="margin:13px 0"><i style="width:'+((idx+1)/etapas.length*100)+'%"></i></div>'+
+   '<h3 style="font-size:21px">'+esc(e.titulo)+"</h3>"+
+   '<p style="line-height:1.65">'+esc(e.texto)+"</p>"+
+   '<strong>Perguntas para a equipe</strong><ul class="check-list">'+
+   e.perguntas.map(function(q){return '<li><span class="tick">?</span><span>'+esc(q)+"</span></li>";}).join("")+"</ul>"+
+   '<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800;min-height:40px">Pontos a cobrar — só o facilitador</summary>'+
+   '<p class="hint" style="line-height:1.6">'+esc(e.cobrar)+"</p></details>"+
+   '<div class="doc-actions">'+
+   '<button class="btn btn-ghost btn-sm" id="simPrev" type="button" '+(idx===0?"disabled":"")+'>← Etapa anterior</button>'+
+   '<button class="btn btn-red btn-sm" id="simNext" type="button" '+(idx>=etapas.length-1?"disabled":"")+'>'+(idx===0?"Liberar primeira injeção":"Próxima injeção")+" →</button></div>";
+}
+function simDecisionsHtml(){
+  if(!state.sim.decisions.length)return '<div class="empty">Nenhuma decisão registrada ainda.<br>Registre o que a equipe decidir em cada etapa — é a matéria-prima do debriefing.</div>';
+  return state.sim.decisions.map(function(d,i){
+    return '<div class="decision"><div class="meta">'+esc(d.tempo)+" · "+esc(d.etapa)+(d.responsavel?" · "+esc(d.responsavel):"")+"</div>"+
+     '<div style="margin-top:5px;line-height:1.55">'+esc(d.texto)+"</div>"+
+     '<button class="btn btn-ghost btn-sm" data-deldec="'+i+'" type="button" style="margin-top:8px">Excluir</button></div>';
+  }).join("");
+}
+function simChecklistHtml(){
+  return SIM_CHECK.map(function(c){
+    var done=!!state.sim.checklist[c[0]];
+    return '<button type="button" class="check-btn'+(done?" done":"")+'" data-check="'+c[0]+'" aria-pressed="'+done+'">'+
+     '<span class="box">'+(done?"✓":"")+"</span><span>"+esc(c[1])+"</span></button>";
+  }).join("");
+}
+function simStatusLabel(){
+  return {pronto:"Não iniciado",andamento:"Em andamento",pausado:"Pausado",encerrado:"Encerrado"}[state.sim.status]||"Não iniciado";
+}
+function viewSimulador(){
+  var s=state.sim,t=simTheme();
+  var temas=SIM_THEMES.concat(s.customThemes).map(function(x){
+    return '<button type="button" class="theme-btn'+(x.id===t.id?" active":"")+'" data-theme="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'">'+
+     "<strong>"+esc(x.titulo)+"</strong><span>"+esc(x.nivel||"Tema próprio")+" · "+esc(x.duracao||"")+" · "+((x.injecoes||[]).length)+" injeções</span></button>";
+  }).join("");
+  return head("Simulador de emergência","Simulado de mesa para conduzir com a sua equipe: escolha um tema (ou crie o seu), desenhe as zonas no mapa, posicione os recursos, libere as injeções no cronômetro e registre cada decisão.")+
+   '<div class="card sim-status"><div><div class="sim-clock"><span id="simClock">'+fmtClock(s.elapsed)+'</span><small id="simStatus">'+simStatusLabel()+" · "+esc(t.titulo)+"</small></div></div>"+
+   '<div class="sim-actions">'+
+   '<button class="btn btn-red" id="simStartPause" type="button">'+(s.status==="andamento"?"Pausar":s.status==="pausado"?"Continuar":"Iniciar exercício")+"</button>"+
+   '<button class="btn btn-navy" id="simFinish" type="button">Encerrar e avaliar</button>'+
+   '<button class="btn btn-ghost" id="simResetClock" type="button">Zerar cronômetro</button>'+
+   '<button class="btn btn-ghost" id="simNew" type="button">Novo exercício</button></div></div>'+
+   '<div class="sim-layout"><div>'+
+   '<div class="card" style="margin-bottom:16px"><h3 style="font-size:19px">1 · Tema do simulado</h3>'+
+   '<div class="theme-grid">'+temas+
+   '<button type="button" class="theme-btn" id="simCustomToggle"><strong>+ Inserir meu próprio tema</strong><span>Crie um cenário da sua planta ou da sua realidade</span></button></div>'+
+   '<div id="simCustomForm" class="hidden">'+
+   '<label class="f" for="ct_titulo">Título do tema</label><input class="input" id="ct_titulo" placeholder="Ex.: Incêndio no arquivo morto do 2º andar">'+
+   '<label class="f" for="ct_objetivo">Objetivo do exercício</label><input class="input" id="ct_objetivo" placeholder="O que será testado: evacuação, comando, comunicação...">'+
+   '<label class="f" for="ct_situacao">Situação inicial (ler em voz alta)</label><textarea class="input" id="ct_situacao" placeholder="Hora, local, o que está acontecendo, quantas pessoas, riscos envolvidos..."></textarea>'+
+   '<label class="f" for="ct_injecoes">Injeções de cenário — uma por linha</label><textarea class="input" id="ct_injecoes" placeholder="Fumaça na escada: a rota principal fica bloqueada e 15 pessoas estão no andar de cima.&#10;Vítima localizada: um funcionário é encontrado desmaiado no banheiro.&#10;Imprensa na portaria: um repórter pede informações."></textarea>'+
+   '<p class="hint">Formato de cada linha: <strong>Título: descrição da complicação</strong>. Se deixar em branco, o sistema cria 3 injeções genéricas de escalada.</p>'+
+   '<label class="f" for="ct_perguntas">Perguntas para a equipe — uma por linha (opcional)</label><textarea class="input" id="ct_perguntas" placeholder="Quem assume o comando?&#10;Como ficam as zonas no mapa?"></textarea>'+
+   '<div class="doc-actions"><button class="btn btn-red" id="ctSalvar" type="button">Salvar e usar este tema</button></div></div>'+
+   '<div class="explain" style="margin-top:6px"><strong>Objetivo:</strong> '+esc(t.objetivo||"—")+
+   (t.recursos?'<br><strong>Recursos sugeridos:</strong> '+esc(t.recursos):"")+"</div>"+
+   (t.custom?'<div class="doc-actions"><button class="btn btn-ghost btn-sm" id="simDelTheme" type="button">Excluir este tema próprio</button></div>':"")+
+   '<div class="kpi-form" style="grid-template-columns:1fr 1fr">'+
+   '<div><label class="f" for="simFacilitador">Facilitador</label><input class="input" id="simFacilitador" value="'+esc(s.facilitador)+'" placeholder="Quem conduz o exercício"></div>'+
+   '<div><label class="f" for="simLocal">Local / planta representada</label><input class="input" id="simLocal" value="'+esc(s.local)+'" placeholder="Ex.: Planta Camaçari — galpão 2"></div></div>'+
+   '<label class="f" for="simParticipantes">Participantes e funções</label><textarea class="input" id="simParticipantes" placeholder="Ex.: Silva (comando), Costa (operações), Almeida (comunicação), Ramos (observador)">'+esc(s.participantes)+"</textarea></div>"+
+   '<div class="card"><h3 style="font-size:19px">2 · Mapa tático — zonas e recursos</h3>'+
+   '<p class="hint" style="margin:6px 0 0">Escolha uma ferramenta e clique ou arraste sobre a planta. Com a rota de fuga, clique de novo no mesmo ponto para girar a seta. A borracha apaga zona e recurso da célula.</p>'+
+   '<strong style="display:block;margin-top:14px">Delimitar zonas</strong><div class="sim-tools" id="simZoneTools">'+simToolBtns()+"</div>"+
+   '<strong style="display:block">Posicionar recursos</strong><div class="sim-tools" id="simResTools">'+simResBtns()+"</div>"+
+   '<div class="sim-actions" style="margin-bottom:12px">'+
+   '<button class="btn btn-ghost btn-sm" id="simUndo" type="button">Desfazer</button>'+
+   '<button class="btn btn-ghost btn-sm" id="simClearZones" type="button">Limpar zonas</button>'+
+   '<button class="btn btn-ghost btn-sm" id="simClearRes" type="button">Limpar recursos</button></div>'+
+   '<div class="sim-map" id="simMap" role="application" aria-label="Mapa tático desenhável: grade de 16 por 10 sobre planta esquemática">'+
+   simMapSvg()+'<div class="sim-grid" id="simGrid">'+simCellsHtml()+'</div>'+
+   '<div class="sim-markers" id="simMarkers">'+simMarkersHtml()+"</div></div>"+
+   '<div class="sim-legend">'+
+   Object.keys(SIM_ZONES).map(function(k){return '<span><i style="background:'+SIM_ZONES[k].cor+'"></i>'+SIM_ZONES[k].nome+" — "+SIM_ZONES[k].desc+"</span>";}).join("")+
+   "</div></div></div>"+
+   '<div><div class="card inj-card" style="margin-bottom:16px"><h3 style="font-size:19px;margin-bottom:12px">3 · Injeções de cenário</h3><div id="simEtapa">'+simEtapaHtml()+"</div></div>"+
+   '<div class="card" style="margin-bottom:16px"><h3 style="font-size:19px">Registro de decisões</h3>'+
+   '<label class="f" for="decTexto">Decisão tomada pela equipe</label><textarea class="input" id="decTexto" placeholder="Ex.: Comando assumido por Silva; zona quente delimitada no galpão; 193 acionado às T+04."></textarea>'+
+   '<label class="f" for="decResp">Responsável pela decisão/ação</label><input class="input" id="decResp" placeholder="Nome ou função">'+
+   '<div class="doc-actions"><button class="btn btn-red" id="decAdd" type="button">Registrar decisão</button></div>'+
+   '<div id="decList">'+simDecisionsHtml()+"</div></div>"+
+   '<div class="card"><h3 style="font-size:19px">Checklist do facilitador</h3><div id="simChecklist">'+simChecklistHtml()+"</div></div>"+
+   "</div></div>"+
+   '<div class="card" id="simDebrief" style="margin-top:16px"><h3 style="font-size:20px">4 · Avaliação e debriefing</h3>'+
+   '<p class="hint">Avalie de 1 (não atendeu) a 5 (excelente). Seja honesto: nota maquiada não gera melhoria.</p>'+
+   '<div class="score-grid">'+SIM_SCORES.map(function(c){
+     var v=s.scores[c[0]]||"";
+     return '<div><label class="f" for="score_'+c[0]+'">'+esc(c[1])+'</label><select class="input" id="score_'+c[0]+'" data-score="'+c[0]+'">'+
+      '<option value="">Não avaliado</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(+v===n?" selected":"")+">"+n+" — "+["","Não atendeu","Abaixo do esperado","Atendeu","Bom","Excelente"][n]+"</option>";}).join("")+"</select></div>";
+   }).join("")+"</div>"+
+   '<div class="explain" id="simScoreResult"></div>'+
+   '<label class="f" for="debFortes">Pontos fortes observados</label><textarea class="input" id="debFortes" placeholder="O que a equipe fez bem e deve manter">'+esc(s.fortes)+"</textarea>"+
+   '<label class="f" for="debMelhorias">Pontos de melhoria / falhas reveladas</label><textarea class="input" id="debMelhorias" placeholder="Sem culpar pessoas: foque em processo, recurso e comunicação">'+esc(s.melhorias)+"</textarea>"+
+   '<label class="f" for="debAcoes">Ações decorrentes (dono e prazo — viram plano 5W2H)</label><textarea class="input" id="debAcoes" placeholder="Ex.: Demarcar área do GLP — Silva — até 30/01">'+esc(s.acoes)+"</textarea>"+
+   '<div class="doc-actions">'+
+   '<button class="btn btn-red" id="simReportBtn" type="button">Gerar relatório do simulado</button>'+
+   '<button class="btn btn-navy" id="simReportCopy" type="button">Copiar relatório</button>'+
+   '<button class="btn btn-ghost" id="simReportDown" type="button">Baixar e salvar no histórico</button></div>'+
+   '<div class="sim-report hidden" id="simReportOut"></div>'+
+   '<p class="hint" style="margin-top:12px">Tudo fica salvo automaticamente neste aparelho: tema, mapa, decisões, checklist e avaliação. Em emergência real, siga o plano de emergência da sua empresa e acione 193/192.</p></div>';
+}
+function simUpdateCounts(){
+  Object.keys(SIM_ZONES).forEach(function(k){
+    var el=document.querySelector('[data-zcount="'+k+'"]');
+    if(el){var n=Object.keys(state.sim.zones).filter(function(c){return state.sim.zones[c]===k;}).length;el.textContent=n?"("+n+" células)":"";}
+  });
+  Object.keys(SIM_RES).forEach(function(k){
+    var el=document.querySelector('[data-rcount="'+k+'"]');
+    if(el){var n=state.sim.markers.filter(function(m){return m.type===k;}).length;el.textContent=n?"("+n+")":"";}
+  });
+}
+function simRenderMap(){
+  var grid=$("simGrid"),mk=$("simMarkers");
+  if(grid)grid.innerHTML=simCellsHtml();
+  if(mk)mk.innerHTML=simMarkersHtml();
+  simUpdateCounts();
+}
+function simPushHistory(){
+  simHistory.push(JSON.stringify({zones:state.sim.zones,markers:state.sim.markers}));
+  if(simHistory.length>40)simHistory.shift();
+}
+function simApplyCell(x,y,arrastando){
+  var s=state.sim,key=x+","+y;
+  if(SIM_ZONES[simTool]){
+    if(s.zones[key]!==simTool){s.zones[key]=simTool;simRenderMap();save();}
+  }else if(simTool==="borracha"){
+    var tinha=s.zones[key]||s.markers.some(function(m){return m.x===x&&m.y===y;});
+    if(tinha){delete s.zones[key];s.markers=s.markers.filter(function(m){return !(m.x===x&&m.y===y);});simRenderMap();save();}
+  }else if(SIM_RES[simTool]){
+    if(arrastando)return;
+    var existente=s.markers.filter(function(m){return m.type===simTool&&m.x===x&&m.y===y;})[0];
+    if(existente){
+      if(simTool==="rota"){existente.dir=((existente.dir||0)+90)%360;simRenderMap();save();}
+      else toast(SIM_RES[simTool].nome+" já está posicionado em "+simCoord(x,y)+".");
+      return;
+    }
+    s.markers.push({id:Date.now()+Math.floor(Math.random()*999),type:simTool,x:x,y:y,dir:0});
+    simRenderMap();save();
+  }
+}
+function simUpdateClock(){
+  var c=$("simClock"),st=$("simStatus"),b=$("simStartPause");
+  if(c)c.textContent=fmtClock(state.sim.elapsed);
+  if(st)st.textContent=simStatusLabel()+" · "+simTheme().titulo;
+  if(b)b.textContent=state.sim.status==="andamento"?"Pausar":state.sim.status==="pausado"?"Continuar":"Iniciar exercício";
+}
+function simStartTimer(){
+  simStopTimer();
+  simTimer=setInterval(function(){
+    state.sim.elapsed++;
+    simUpdateClock();
+    if(state.sim.elapsed%5===0)save();
+  },1000);
+}
+function simStopTimer(){if(simTimer){clearInterval(simTimer);simTimer=null;}}
+function simRefresh(){
+  var y=window.scrollY;
+  $("main").innerHTML=viewSimulador();bindSimulador();window.scrollTo(0,y);
+}
+function simScoreHtml(){
+  var avg=simScoreAvg();
+  if(avg==null)return "<strong>Resultado:</strong> avalie os critérios acima para gerar a média do exercício.";
+  var cls=avg>=4.5?"Excelente — equipe pronta; suba a dificuldade do próximo cenário.":
+          avg>=3.5?"Bom desempenho — corrija os pontos fracos e repita em até 60 dias.":
+          avg>=2.5?"Atendeu parcialmente — as falhas viram plano 5W2H e novo simulado de mesa.":
+          "Abaixo do esperado — trate como diagnóstico: treine os fundamentos e refaça o exercício.";
+  return "<strong>Média do exercício: "+String(avg).replace(".",",")+" de 5.</strong> "+cls;
+}
+function simReport(){
+  var s=state.sim,t=simTheme(),avg=simScoreAvg();
+  var txt=cabecalho("Relatório de Simulado de Mesa",t.titulo)+"\n"+
+   linha("Data",hoje())+linha("Local/planta",s.local)+linha("Facilitador",s.facilitador)+
+   linha("Participantes e funções",s.participantes)+linha("Duração do exercício",fmtClock(s.elapsed))+
+   linha("Status",simStatusLabel())+
+   secao("OBJETIVO",t.objetivo)+secao("SITUAÇÃO INICIAL",t.situacao);
+  txt+="\nMAPA TÁTICO (Q=quente, M=morna, F=fria, .=sem zona)\n----------------------------------------------------\n";
+  txt+="   "+Array.from({length:SIM_COLS},function(_,i){return String.fromCharCode(65+i);}).join(" ")+"\n";
+  for(var y=0;y<SIM_ROWS;y++){
+    var row=[];
+    for(var x=0;x<SIM_COLS;x++){
+      var z=s.zones[x+","+y];
+      row.push(z==="quente"?"Q":z==="morna"?"M":z==="fria"?"F":".");
+    }
+    txt+=String(y+1).padStart(2," ")+" "+row.join(" ")+"\n";
+  }
+  var zc={quente:0,morna:0,fria:0};
+  Object.keys(s.zones).forEach(function(k){if(zc[s.zones[k]]!=null)zc[s.zones[k]]++;});
+  txt+="\nZonas delimitadas: quente "+zc.quente+" células · morna "+zc.morna+" · fria "+zc.fria+"\n";
+  txt+="\nRECURSOS POSICIONADOS\n---------------------\n";
+  txt+=s.markers.length?s.markers.map(function(m){
+    return "• "+(SIM_RES[m.type]?SIM_RES[m.type].nome:m.type)+" — célula "+simCoord(m.x,m.y)+
+      (m.type==="rota"?" (seta a "+(m.dir||0)+"°)":"");
+  }).join("\n")+"\n":"Nenhum recurso posicionado no mapa.\n";
+  txt+="\nDECISÕES REGISTRADAS ("+s.decisions.length+")\n-----------------------\n";
+  txt+=s.decisions.length?s.decisions.map(function(d){
+    return "["+d.tempo+"] "+d.etapa+(d.responsavel?" ("+d.responsavel+")":"")+": "+d.texto;
+  }).join("\n")+"\n":"Nenhuma decisão registrada.\n";
+  var feitos=SIM_CHECK.filter(function(c){return s.checklist[c[0]];}).length;
+  txt+="\nCHECKLIST DO FACILITADOR: "+feitos+" de "+SIM_CHECK.length+" itens cumpridos\n";
+  SIM_CHECK.forEach(function(c){txt+=(s.checklist[c[0]]?"[x] ":"[ ] ")+c[1]+"\n";});
+  txt+="\nAVALIAÇÃO (1 a 5)\n-----------------\n";
+  SIM_SCORES.forEach(function(c){txt+=c[1]+": "+(s.scores[c[0]]||"não avaliado")+"\n";});
+  txt+="Média: "+(avg==null?"—":String(avg).replace(".",",")+" de 5")+"\n";
+  txt+=secao("PONTOS FORTES",s.fortes)+secao("PONTOS DE MELHORIA",s.melhorias)+secao("AÇÕES DECORRENTES (5W2H)",s.acoes);
+  txt+=assinatura();
+  return txt;
+}
+function bindSimulador(){
+  var s=state.sim;
+  simUpdateCounts();
+  var sr=$("simScoreResult");if(sr)sr.innerHTML=simScoreHtml();
+  if(s.status==="andamento")simStartTimer();else simStopTimer();
+  simUpdateClock();
+
+  $("simStartPause").addEventListener("click",function(){
+    if(s.status==="andamento"){s.status="pausado";simStopTimer();}
+    else{s.status="andamento";simStartTimer();toast("Exercício em andamento. Leia a situação inicial em voz alta.");}
+    save();simUpdateClock();
+  });
+  $("simFinish").addEventListener("click",function(){
+    s.status="encerrado";simStopTimer();save();simUpdateClock();
+    toast("Exercício encerrado em "+fmtClock(s.elapsed)+". Hora do debriefing.");
+    var d=$("simDebrief");if(d)d.scrollIntoView({behavior:"smooth"});
+  });
+  $("simResetClock").addEventListener("click",function(){
+    if(!simArm.clock){simArm.clock=true;this.textContent="Confirmar: zerar cronômetro";return;}
+    simArm.clock=false;s.elapsed=0;s.status="pronto";simStopTimer();save();simRefresh();
+  });
+  $("simNew").addEventListener("click",function(){
+    if(!simArm.novo){simArm.novo=true;this.textContent="Confirmar: limpar decisões e recomeçar";return;}
+    simArm.novo=false;
+    s.etapa=0;s.decisions=[];s.checklist={};s.scores={};s.fortes="";s.melhorias="";s.acoes="";
+    s.elapsed=0;s.status="pronto";simStopTimer();save();simRefresh();
+    toast("Novo exercício pronto. Mapa e tema foram mantidos.");
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-theme]"),function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-theme");
+      if(id===s.themeId)return;
+      if(s.decisions.length&&simArm.theme!==id){
+        simArm.theme=id;
+        toast("Trocar de tema limpa decisões e cronômetro. Toque de novo no tema para confirmar.");
+        return;
+      }
+      simArm.theme=null;s.themeId=id;s.etapa=0;s.decisions=[];s.elapsed=0;s.status="pronto";
+      simStopTimer();save();simRefresh();
+    });
+  });
+  $("simCustomToggle").addEventListener("click",function(){
+    $("simCustomForm").classList.toggle("hidden");
+    if(!$("simCustomForm").classList.contains("hidden"))$("ct_titulo").focus();
+  });
+  $("ctSalvar").addEventListener("click",function(){
+    var titulo=$("ct_titulo").value.trim(),situacao=$("ct_situacao").value.trim();
+    if(!titulo||!situacao)return toast("Informe pelo menos o título e a situação inicial do seu tema.");
+    var perguntas=$("ct_perguntas").value.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    var linhas=$("ct_injecoes").value.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    var genericas=[
+      "Escalada: a situação piora e um novo risco aparece na área. A equipe precisa rever zonas e prioridades.",
+      "Vítima ou desaparecido: surge a informação de uma pessoa não localizada na área de risco.",
+      "Pressão externa: gestão, imprensa ou familiares pedem respostas enquanto a operação continua."];
+    if(!linhas.length)linhas=genericas;
+    var injecoes=linhas.map(function(linha,i){
+      var pos=linha.indexOf(":");
+      var tit=pos>2?linha.slice(0,pos).trim():"Injeção "+(i+1);
+      var txt=pos>2?linha.slice(pos+1).trim():linha;
+      return inj("T+"+String((i+1)*7).padStart(2,"0")+" min",tit,txt,
+        perguntas.length?[perguntas[i%perguntas.length],"O que muda nas zonas e nos recursos no mapa?","Quem decide e quem comunica?"]:
+        ["Quem decide e com base em quais informações?","O que muda nas zonas quente, morna e fria?","Quais recursos são acionados ou reposicionados?"],
+        "Comando único, zonas revistas no mapa, comunicação registrada e segurança da equipe acima da pressa.");
+    });
+    var tema={id:"custom-"+Date.now(),titulo:titulo,nivel:"Tema próprio",duracao:"Definida pelo facilitador",
+      objetivo:$("ct_objetivo").value.trim()||"Testar comando, zonas, recursos e comunicação da equipe neste cenário.",
+      situacao:situacao,recursos:"",injecoes:injecoes,custom:true};
+    s.customThemes.push(tema);s.themeId=tema.id;s.etapa=0;s.decisions=[];s.elapsed=0;s.status="pronto";
+    simStopTimer();save();simRefresh();
+    toast("Tema próprio salvo e selecionado: "+titulo);
+  });
+  var delTheme=$("simDelTheme");
+  if(delTheme)delTheme.addEventListener("click",function(){
+    if(!simArm.delTheme){simArm.delTheme=true;this.textContent="Confirmar exclusão do tema";return;}
+    simArm.delTheme=false;
+    s.customThemes=s.customThemes.filter(function(x){return x.id!==s.themeId;});
+    s.themeId=SIM_THEMES[0].id;s.etapa=0;save();simRefresh();toast("Tema próprio excluído.");
+  });
+
+  [["simFacilitador","facilitador"],["simLocal","local"],["simParticipantes","participantes"],
+   ["debFortes","fortes"],["debMelhorias","melhorias"],["debAcoes","acoes"]].forEach(function(par){
+    var el=$(par[0]);
+    if(el)el.addEventListener("input",function(){s[par[1]]=el.value;save();});
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tool]"),function(b){
+    b.addEventListener("click",function(){
+      simTool=b.getAttribute("data-tool");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-tool]"),function(x){
+        var on=x.getAttribute("data-tool")===simTool;
+        x.classList.toggle("active",on);x.setAttribute("aria-pressed",on);
+      });
+    });
+  });
+  var grid=$("simGrid");
+  function celulaDoEvento(ev){
+    var r=grid.getBoundingClientRect();
+    var x=Math.floor((ev.clientX-r.left)/r.width*SIM_COLS);
+    var y=Math.floor((ev.clientY-r.top)/r.height*SIM_ROWS);
+    if(x<0||y<0||x>=SIM_COLS||y>=SIM_ROWS)return null;
+    return {x:x,y:y};
+  }
+  grid.addEventListener("pointerdown",function(ev){
+    var c=celulaDoEvento(ev);if(!c)return;
+    ev.preventDefault();simPushHistory();simPainting=true;
+    try{grid.setPointerCapture(ev.pointerId);}catch(e){}
+    simApplyCell(c.x,c.y,false);
+  });
+  grid.addEventListener("pointermove",function(ev){
+    if(!simPainting)return;
+    var c=celulaDoEvento(ev);if(c)simApplyCell(c.x,c.y,true);
+  });
+  ["pointerup","pointercancel"].forEach(function(evName){
+    grid.addEventListener(evName,function(){simPainting=false;save();});
+  });
+  grid.addEventListener("keydown",function(ev){
+    if(ev.key!=="Enter"&&ev.key!==" ")return;
+    var b=ev.target.closest?ev.target.closest(".sim-cell"):null;
+    if(!b)return;
+    ev.preventDefault();simPushHistory();
+    simApplyCell(+b.getAttribute("data-x"),+b.getAttribute("data-y"),false);
+  });
+  $("simUndo").addEventListener("click",function(){
+    var ant=simHistory.pop();
+    if(!ant)return toast("Nada para desfazer.");
+    var dados=JSON.parse(ant);s.zones=dados.zones;s.markers=dados.markers;
+    save();simRenderMap();toast("Desfeito.");
+  });
+  $("simClearZones").addEventListener("click",function(){
+    if(!Object.keys(s.zones).length)return toast("Não há zonas desenhadas.");
+    simPushHistory();s.zones={};save();simRenderMap();toast("Zonas limpas. Recursos mantidos.");
+  });
+  $("simClearRes").addEventListener("click",function(){
+    if(!s.markers.length)return toast("Não há recursos posicionados.");
+    simPushHistory();s.markers=[];save();simRenderMap();toast("Recursos removidos. Zonas mantidas.");
+  });
+
+  function bindEtapa(){
+    var prev=$("simPrev"),next=$("simNext");
+    if(prev)prev.addEventListener("click",function(){
+      s.etapa=Math.max(0,s.etapa-1);save();
+      $("simEtapa").innerHTML=simEtapaHtml();bindEtapa();
+    });
+    if(next)next.addEventListener("click",function(){
+      s.etapa=Math.min(simEtapas().length-1,s.etapa+1);
+      if(s.status==="pronto"){s.status="andamento";simStartTimer();}
+      save();simUpdateClock();
+      $("simEtapa").innerHTML=simEtapaHtml();bindEtapa();
+      toast("Injeção liberada: "+simEtapas()[s.etapa].titulo);
+    });
+  }
+  bindEtapa();
+
+  function bindDecisions(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-deldec]"),function(b){
+      b.addEventListener("click",function(){
+        s.decisions.splice(+b.getAttribute("data-deldec"),1);save();
+        $("decList").innerHTML=simDecisionsHtml();bindDecisions();
+      });
+    });
+  }
+  bindDecisions();
+  $("decAdd").addEventListener("click",function(){
+    var texto=$("decTexto").value.trim();
+    if(!texto)return toast("Escreva a decisão tomada pela equipe.");
+    var etapas=simEtapas();
+    s.decisions.push({tempo:fmtClock(s.elapsed),etapa:etapas[Math.min(s.etapa,etapas.length-1)].titulo,
+      texto:texto,responsavel:$("decResp").value.trim()});
+    save();$("decTexto").value="";
+    $("decList").innerHTML=simDecisionsHtml();bindDecisions();
+    toast("Decisão registrada em "+fmtClock(s.elapsed)+".");
+  });
+
+  function bindChecklist(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(b){
+      b.addEventListener("click",function(){
+        var k=b.getAttribute("data-check");
+        s.checklist[k]=!s.checklist[k];save();
+        $("simChecklist").innerHTML=simChecklistHtml();bindChecklist();
+      });
+    });
+  }
+  bindChecklist();
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-score]"),function(sel){
+    sel.addEventListener("change",function(){
+      s.scores[sel.getAttribute("data-score")]=sel.value;save();
+      $("simScoreResult").innerHTML=simScoreHtml();
+    });
+  });
+  $("simReportBtn").addEventListener("click",function(){
+    var out=$("simReportOut");
+    out.textContent=simReport();out.classList.remove("hidden");
+    out.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("simReportCopy").addEventListener("click",function(){copyText(simReport(),"Relatório do simulado copiado.");});
+  $("simReportDown").addEventListener("click",function(){
+    var txt=simReport();
+    state.docs.push({id:Date.now(),tipo:"simulador",titulo:"Relatório de Simulado — "+simTheme().titulo,
+      texto:txt,quando:new Date().toLocaleString("pt-BR")});
+    if(state.docs.length>80)state.docs=state.docs.slice(-80);
+    save();download("relatorio-simulado-"+slug(simTheme().titulo)+".txt",txt);
+    toast("Relatório baixado e salvo no histórico de documentos.");
+  });
+}
+
 /* ================= LIVRO ================= */
 function viewLivro(){
   return head("Livro complementar","O guia que acompanha o sistema: os fundamentos de gestão por trás de cada ferramenta. Leia um capítulo por semana e aplique na sua rotina.")+
@@ -1179,6 +1896,13 @@ function resumoTexto(){
     });
   }else txt+="Nenhum KPI lançado.\n";
   txt+="\nESTUDOS\n-------\n"+(state.quizBest!=null?"Recorde no quiz: "+state.quizBest+" de "+QUIZ.length+" ("+state.quizDone+" tentativa(s))\n":"Quiz ainda não concluído.\n");
+  var simAvg=simScoreAvg();
+  txt+="\nSIMULADOR DE EMERGÊNCIA\n-----------------------\n"+
+   "Tema atual: "+simTheme().titulo+" | Duração registrada: "+fmtClock(state.sim.elapsed)+
+   " | Decisões registradas: "+state.sim.decisions.length+
+   " | Recursos no mapa: "+state.sim.markers.length+
+   " | Média da avaliação: "+(simAvg==null?"—":String(simAvg).replace(".",",")+" de 5")+"\n"+
+   "Temas próprios criados: "+state.sim.customThemes.length+"\n";
   txt+="\nDOCUMENTOS GERADOS ("+state.docs.length+")\n-------------------\n";
   state.docs.forEach(function(d){txt+="• "+d.titulo+" — "+d.quando+"\n";});
   state.docs.forEach(function(d){txt+="\n\n########## "+d.titulo.toUpperCase()+" ("+d.quando+") ##########\n\n"+d.texto;});
@@ -1196,10 +1920,11 @@ function bindPerfil(){
   var arm=false;
   $("wipeBtn").addEventListener("click",function(){
     if(!arm){arm=true;this.textContent="Tem certeza? Toque de novo para apagar tudo";return;}
-    state={profile:{nome:"",cargo:"Bombeiro Civil",empresa:"",cidade:""},docs:[],kpis:[],quizBest:null,quizDone:0};
+    state={profile:{nome:"",cargo:"Bombeiro Civil",empresa:"",cidade:""},docs:[],kpis:[],quizBest:null,quizDone:0,sim:simDefault()};
     chatHist=[];save();renderNav();showView("perfil");toast("Dados apagados deste aparelho.");
   });
 }
+try{if(localStorage.getItem(LS_AUTH)===PASS_HASH){entrar();}}catch(e){}
 </script>
 </body>
 </html>
